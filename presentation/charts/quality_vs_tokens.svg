@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Exact match vs. context tokens (budget sweep 128-2048)" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#0b0b0b">Exact match vs. context tokens (budget sweep 128-2048)</text>
+<text x="24" y="56" font-size="13" fill="#52514e">Up and to the left is better. Each marker is one context budget.</text>
+<line x1="90.0" y1="96" x2="90.0" y2="490" stroke="#e6e5e0"/>
+<text x="90.0" y="508" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="252.9" y1="96" x2="252.9" y2="490" stroke="#e6e5e0"/>
+<text x="252.9" y="508" font-size="12" fill="#52514e" text-anchor="middle">500</text>
+<line x1="415.8" y1="96" x2="415.8" y2="490" stroke="#e6e5e0"/>
+<text x="415.8" y="508" font-size="12" fill="#52514e" text-anchor="middle">1,000</text>
+<line x1="578.7" y1="96" x2="578.7" y2="490" stroke="#e6e5e0"/>
+<text x="578.7" y="508" font-size="12" fill="#52514e" text-anchor="middle">1,500</text>
+<line x1="741.6" y1="96" x2="741.6" y2="490" stroke="#e6e5e0"/>
+<text x="741.6" y="508" font-size="12" fill="#52514e" text-anchor="middle">2,000</text>
+<line x1="90" y1="490.0" x2="750" y2="490.0" stroke="#e6e5e0"/>
+<text x="82" y="494.0" font-size="12" fill="#52514e" text-anchor="end">0.72</text>
+<line x1="90" y1="411.2" x2="750" y2="411.2" stroke="#e6e5e0"/>
+<text x="82" y="415.2" font-size="12" fill="#52514e" text-anchor="end">0.74</text>
+<line x1="90" y1="332.4" x2="750" y2="332.4" stroke="#e6e5e0"/>
+<text x="82" y="336.4" font-size="12" fill="#52514e" text-anchor="end">0.76</text>
+<line x1="90" y1="253.6" x2="750" y2="253.6" stroke="#e6e5e0"/>
+<text x="82" y="257.6" font-size="12" fill="#52514e" text-anchor="end">0.78</text>
+<line x1="90" y1="174.8" x2="750" y2="174.8" stroke="#e6e5e0"/>
+<text x="82" y="178.8" font-size="12" fill="#52514e" text-anchor="end">0.80</text>
+<line x1="90" y1="96.0" x2="750" y2="96.0" stroke="#e6e5e0"/>
+<text x="82" y="100.0" font-size="12" fill="#52514e" text-anchor="end">0.82</text>
+<text x="420.0" y="538" font-size="13" fill="#52514e" text-anchor="middle">Context tokens per request</text>
+<text x="22" y="293.0" font-size="13" fill="#52514e" text-anchor="middle" transform="rotate(-90 22 293.0)">Exact match</text>
+<rect x="90" y="70" width="12" height="12" rx="2" fill="#2a78d6"/>
+<text x="108" y="81" font-size="13" fill="#52514e">Semantic RAG</text>
+<rect x="208" y="70" width="12" height="12" rx="2" fill="#eb6834"/>
+<text x="226" y="81" font-size="13" fill="#52514e">Always-on structure</text>
+<rect x="375" y="70" width="12" height="12" rx="2" fill="#1baf7a"/>
+<text x="393" y="81" font-size="13" fill="#52514e">ContextOpti</text>
+<rect x="486" y="70" width="12" height="12" rx="2" fill="#a3a29b"/>
+<text x="504" y="81" font-size="13" fill="#52514e">No retrieval</text>
+<circle cx="90.0" cy="444.0" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>No retrieval: 0, 0.73</title></circle>
+<polyline fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="101.4,424.3 151.5,332.4 236.8,247.0 402.0,174.8 671.4,102.6"/>
+<circle cx="101.4" cy="424.3" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Semantic RAG: 35, 0.74</title></circle>
+<circle cx="151.5" cy="332.4" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Semantic RAG: 189, 0.76</title></circle>
+<circle cx="236.8" cy="247.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Semantic RAG: 451, 0.78</title></circle>
+<circle cx="402.0" cy="174.8" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Semantic RAG: 958, 0.80</title></circle>
+<circle cx="671.4" cy="102.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Semantic RAG: 1,785, 0.82</title></circle>
+<polyline fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="126.4,404.6 162.6,391.5 235.6,358.7 407.3,266.7 718.6,187.9"/>
+<circle cx="126.4" cy="404.6" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Always-on structure: 112, 0.74</title></circle>
+<circle cx="162.6" cy="391.5" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Always-on structure: 223, 0.74</title></circle>
+<circle cx="235.6" cy="358.7" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Always-on structure: 447, 0.75</title></circle>
+<circle cx="407.3" cy="266.7" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Always-on structure: 974, 0.78</title></circle>
+<circle cx="718.6" cy="187.9" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Always-on structure: 1,929, 0.80</title></circle>
+<polyline fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="102.0,424.3 114.2,411.2 138.7,404.6 186.5,378.4 276.1,365.2"/>
+<circle cx="102.0" cy="424.3" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>ContextOpti: 37, 0.74</title></circle>
+<circle cx="114.2" cy="411.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>ContextOpti: 74, 0.74</title></circle>
+<circle cx="138.7" cy="404.6" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>ContextOpti: 149, 0.74</title></circle>
+<circle cx="186.5" cy="378.4" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>ContextOpti: 296, 0.75</title></circle>
+<circle cx="276.1" cy="365.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>ContextOpti: 571, 0.75</title></circle>
+<text x="681.4" y="106.6" font-size="13" font-weight="600" fill="#0b0b0b">Semantic RAG</text>
+<text x="728.6" y="191.9" font-size="13" font-weight="600" fill="#0b0b0b">Always-on structure</text>
+<text x="286.1" y="369.2" font-size="13" font-weight="600" fill="#0b0b0b">ContextOpti</text>
+<text x="100.0" y="448.0" font-size="13" font-weight="400" fill="#52514e">No retrieval</text>
+</svg>

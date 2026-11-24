@@ -123,6 +123,10 @@ class CodeGraph:
     def __init__(self, meta: Optional[Dict[str, Any]] = None) -> None:
         self._nodes: Dict[str, Node] = {}
         self._edges: Dict[Tuple[str, str, str], Edge] = {}
+        # Adjacency by node id. Retrieval walks ego-graphs per completion request, so
+        # neighbour lookup must not scan every edge in the repository.
+        self._out: Dict[str, List[Tuple[str, str, str]]] = {}
+        self._in: Dict[str, List[Tuple[str, str, str]]] = {}
         self.meta: Dict[str, Any] = dict(meta or {})
         self.meta.setdefault("schema_version", SCHEMA_VERSION)
 
@@ -165,8 +169,14 @@ class CodeGraph:
 
         edge = Edge(src=src, dst=dst, kind=kind, attrs=dict(attrs))
         edge.attrs.setdefault("count", 1)
-        self._edges[key] = edge
+        self._index_edge(edge)
         return edge
+
+    def _index_edge(self, edge: Edge) -> None:
+        if edge.key not in self._edges:
+            self._out.setdefault(edge.src, []).append(edge.key)
+            self._in.setdefault(edge.dst, []).append(edge.key)
+        self._edges[edge.key] = edge
 
     # -- access -----------------------------------------------------------
 
@@ -200,14 +210,12 @@ class CodeGraph:
         return [e for e in self.edges if e.kind == kind]
 
     def out_edges(self, node_id: str, kind: Optional[str] = None) -> List[Edge]:
-        return [
-            e for e in self.edges if e.src == node_id and (kind is None or e.kind == kind)
-        ]
+        keys = sorted(self._out.get(node_id, ()))
+        return [self._edges[k] for k in keys if kind is None or k[2] == kind]
 
     def in_edges(self, node_id: str, kind: Optional[str] = None) -> List[Edge]:
-        return [
-            e for e in self.edges if e.dst == node_id and (kind is None or e.kind == kind)
-        ]
+        keys = sorted(self._in.get(node_id, ()))
+        return [self._edges[k] for k in keys if kind is None or k[2] == kind]
 
     def children(self, node_id: str) -> List[Node]:
         """Entities directly contained by ``node_id``."""
@@ -264,8 +272,7 @@ class CodeGraph:
         for node_data in data.get("nodes", []):
             graph.add_node(Node.from_dict(node_data))
         for edge_data in data.get("edges", []):
-            edge = Edge.from_dict(edge_data)
-            graph._edges[edge.key] = edge
+            graph._index_edge(Edge.from_dict(edge_data))
         return graph
 
     def save_json(self, path: "str | Path") -> Path:

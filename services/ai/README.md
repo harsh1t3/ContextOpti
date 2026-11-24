@@ -13,8 +13,10 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -e services/ai[dev]   # Linux / macOS
 ```
 
-`networkx` and `pyyaml` are the only hard dependencies. No Postgres, pgvector, Redis, or
-Neo4j is required for M1-M5.
+`networkx` and `pyyaml` are the only hard dependencies; M2-M5 use the standard library
+only. No Postgres, pgvector, Redis, or Neo4j is required for M1-M5. The evaluation also
+indexes installed packages (PyYAML, pluggy, packaging, pip, pytest, networkx); the
+`[dev]` extra plus `networkx` provide all of them.
 
 ## Milestones
 
@@ -24,9 +26,11 @@ Neo4j is required for M1-M5.
 | M2 semantic baseline | `python services/ai/scripts/m2_semantic_baseline.py` | `outputs/m2_semantic.csv` |
 | M3 always-on structure | `python services/ai/scripts/m3_always_on_structure.py` | `outputs/m3_structure.csv` |
 | M4 selective policy | `python services/ai/scripts/m4_selective_policy.py` | `outputs/m4_decisions.jsonl` |
-| M5 main table | `python services/ai/scripts/m5_pareto_and_table.py` | `outputs/m5_main_table.md` |
+| M5 main table | `python services/ai/scripts/m5_pareto_and_table.py` | `outputs/m5_main_table.md`, `docs/results.md`, `presentation/` |
 
-Milestones M2-M5 are not implemented yet. M1 is.
+All five are implemented. M5 takes about five minutes; results are in
+[`docs/results.md`](../../docs/results.md) and the method in
+[`docs/method.md`](../../docs/method.md).
 
 ## Tests
 
@@ -34,22 +38,21 @@ Milestones M2-M5 are not implemented yet. M1 is.
 .venv/Scripts/python -m pytest services/ai/tests -q
 ```
 
-Tests never touch the network; the LLM provider is mocked.
+Tests never touch the network; the generator is a deterministic mock.
 
 ## Layout
 
 ```text
 contextopti/
-  index/      AST parsing + code graph          (M1, implemented)
-  embed/      chunking + embeddings             (M2)
-  state/      cursor + ego-graph features       (M4)
-  policy/     retrieve? hops? tok?              (M4, the contribution)
-  retrieve/   structural + semantic retrieval   (M2/M3)
-  rank/       hybrid weighting                  (M5, ablation only)
-  optimize/   token-budget assembly             (M3)
-  generate/   LLM provider abstraction          (M2, frozen in experiments)
-  train/      policy fitting                    (M4)
-  eval/       metrics harness                   (M5)
+  index/      AST parsing + code graph                    (M1)
+  retrieve/   graph walk + lexical (Jaccard/BM25) chunks  (M2, M3)
+  optimize/   token counting + budget packing             (M3)
+  state/      ego-graph and chunk features at the cursor  (M4)
+  policy/     retrieve? hops? tok? + context selection    (M4, the contribution)
+  train/      learned gate (logistic, dev split)          (M4)
+  rank/       reciprocal rank fusion                      (M5, ablation only)
+  generate/   frozen grounded-oracle mock generator       (M2-M5)
+  eval/       tasks, harness, metrics, reports, charts    (M2-M5)
 ```
 
 Configuration lives in [`configs/default.yaml`](configs/default.yaml); override the path

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Which gate spends retrieval where it helps?" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#0b0b0b">Which gate spends retrieval where it helps?</text>
+<text x="24" y="56" font-size="13" fill="#52514e">EM gain over no retrieval when each gate opens for its top-q requests (same action).</text>
+<line x1="90.0" y1="96" x2="90.0" y2="490" stroke="#e6e5e0"/>
+<text x="90.0" y="508" font-size="12" fill="#52514e" text-anchor="middle">0</text>
+<line x1="247.1" y1="96" x2="247.1" y2="490" stroke="#e6e5e0"/>
+<text x="247.1" y="508" font-size="12" fill="#52514e" text-anchor="middle">25</text>
+<line x1="404.3" y1="96" x2="404.3" y2="490" stroke="#e6e5e0"/>
+<text x="404.3" y="508" font-size="12" fill="#52514e" text-anchor="middle">50</text>
+<line x1="561.4" y1="96" x2="561.4" y2="490" stroke="#e6e5e0"/>
+<text x="561.4" y="508" font-size="12" fill="#52514e" text-anchor="middle">75</text>
+<line x1="718.6" y1="96" x2="718.6" y2="490" stroke="#e6e5e0"/>
+<text x="718.6" y="508" font-size="12" fill="#52514e" text-anchor="middle">100</text>
+<line x1="90" y1="490.0" x2="750" y2="490.0" stroke="#e6e5e0"/>
+<text x="82" y="494.0" font-size="12" fill="#52514e" text-anchor="end">+0.0000</text>
+<line x1="90" y1="358.7" x2="750" y2="358.7" stroke="#e6e5e0"/>
+<text x="82" y="362.7" font-size="12" fill="#52514e" text-anchor="end">+0.0050</text>
+<line x1="90" y1="227.3" x2="750" y2="227.3" stroke="#e6e5e0"/>
+<text x="82" y="231.3" font-size="12" fill="#52514e" text-anchor="end">+0.0100</text>
+<line x1="90" y1="96.0" x2="750" y2="96.0" stroke="#e6e5e0"/>
+<text x="82" y="100.0" font-size="12" fill="#52514e" text-anchor="end">+0.0150</text>
+<text x="420.0" y="538" font-size="13" fill="#52514e" text-anchor="middle">Retrieval rate (%)</text>
+<text x="22" y="293.0" font-size="13" fill="#52514e" text-anchor="middle" transform="rotate(-90 22 293.0)">EM gain</text>
+<rect x="90" y="70" width="12" height="12" rx="2" fill="#2a78d6"/>
+<text x="108" y="81" font-size="13" fill="#52514e">Graph rule (g_xf_edges)</text>
+<rect x="285" y="70" width="12" height="12" rx="2" fill="#eb6834"/>
+<text x="303" y="81" font-size="13" fill="#52514e">Learned, graph + chunk</text>
+<rect x="473" y="70" width="12" height="12" rx="2" fill="#1baf7a"/>
+<text x="491" y="81" font-size="13" fill="#52514e">Learned, chunk only</text>
+<rect x="640" y="70" width="12" height="12" rx="2" fill="#a3a29b"/>
+<text x="658" y="81" font-size="13" fill="#52514e">Random</text>
+<polyline fill="none" stroke="#a3a29b" stroke-width="2" stroke-dasharray="5 4" points="121.4,472.5 152.9,455.0 215.7,420.0 278.6,384.9 404.3,314.9 561.4,227.3 718.6,139.8"/>
+<circle cx="121.4" cy="472.5" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 5, +0.0007</title></circle>
+<circle cx="152.9" cy="455.0" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 10, +0.0013</title></circle>
+<circle cx="215.7" cy="420.0" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 20, +0.0027</title></circle>
+<circle cx="278.6" cy="384.9" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 30, +0.0040</title></circle>
+<circle cx="404.3" cy="314.9" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 50, +0.0067</title></circle>
+<circle cx="561.4" cy="227.3" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 75, +0.0100</title></circle>
+<circle cx="718.6" cy="139.8" r="5" fill="#a3a29b" stroke="#fcfcfb" stroke-width="2"><title>Random: 100, +0.0133</title></circle>
+<polyline fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="121.4,402.4 152.9,358.7 215.7,358.7 278.6,358.7 404.3,271.1 561.4,183.6 718.6,139.8"/>
+<circle cx="121.4" cy="402.4" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 5, +0.0033</title></circle>
+<circle cx="152.9" cy="358.7" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 10, +0.0050</title></circle>
+<circle cx="215.7" cy="358.7" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 20, +0.0050</title></circle>
+<circle cx="278.6" cy="358.7" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 30, +0.0050</title></circle>
+<circle cx="404.3" cy="271.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 50, +0.0083</title></circle>
+<circle cx="561.4" cy="183.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 75, +0.0117</title></circle>
+<circle cx="718.6" cy="139.8" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Graph rule (g_xf_edges): 100, +0.0133</title></circle>
+<polyline fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="121.4,402.4 152.9,402.4 215.7,402.4 278.6,358.7 404.3,358.7 561.4,271.1 718.6,139.8"/>
+<circle cx="121.4" cy="402.4" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 5, +0.0033</title></circle>
+<circle cx="152.9" cy="402.4" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 10, +0.0033</title></circle>
+<circle cx="215.7" cy="402.4" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 20, +0.0033</title></circle>
+<circle cx="278.6" cy="358.7" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 30, +0.0050</title></circle>
+<circle cx="404.3" cy="358.7" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 50, +0.0050</title></circle>
+<circle cx="561.4" cy="271.1" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 75, +0.0083</title></circle>
+<circle cx="718.6" cy="139.8" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Learned, graph + chunk: 100, +0.0133</title></circle>
+<polyline fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="121.4,446.2 152.9,446.2 215.7,402.4 278.6,358.7 404.3,358.7 561.4,314.9 718.6,139.8"/>
+<circle cx="121.4" cy="446.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 5, +0.0017</title></circle>
+<circle cx="152.9" cy="446.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 10, +0.0017</title></circle>
+<circle cx="215.7" cy="402.4" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 20, +0.0033</title></circle>
+<circle cx="278.6" cy="358.7" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 30, +0.0050</title></circle>
+<circle cx="404.3" cy="358.7" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 50, +0.0050</title></circle>
+<circle cx="561.4" cy="314.9" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 75, +0.0067</title></circle>
+<circle cx="718.6" cy="139.8" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>Learned, chunk only: 100, +0.0133</title></circle>
+<text x="728.6" y="143.8" font-size="13" font-weight="600" fill="#0b0b0b">Graph rule (g_xf_edges)</text>
+<text x="728.6" y="159.8" font-size="13" font-weight="600" fill="#0b0b0b">Learned, chunk only</text>
+<text x="728.6" y="175.8" font-size="13" font-weight="600" fill="#0b0b0b">Learned, graph + chunk</text>
+<text x="728.6" y="191.8" font-size="13" font-weight="400" fill="#52514e">Random</text>
+</svg>

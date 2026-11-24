@@ -21,28 +21,32 @@ index:
     - node_modules
     - build
     - dist
+    - _vendor
 
 # Hard budgets the policy must respect. T_max is the context token ceiling for a
 # single completion request; L_max is the end-to-end latency ceiling in milliseconds.
 budgets:
   T_max: 2048
   L_max: 400
+  # Left (in-file) context kept before the cursor, Repoformer's 1024-token setting.
+  local_tok: 1024
 
 # Always-on structure retrieval baseline (M3). Also the starting point of the
-# budget sweep in M5.
+# budget sweep in M5. 512 cross-file tokens is the CrossCodeEval / Repoformer setting.
 structure:
   hops: 2
-  tok: 1024
-  max_candidates: 32
+  tok: 512
 
 # Semantic baseline (M2).
+# Windows, stride, query and k follow RepoCoder / Repoformer (20 lines, stride 10,
+# last 20 lines as query, k = 10, Jaccard). bm25 is CrossCodeEval's retriever.
 semantic:
-  backend: tfidf        # tfidf | bm25 | sentence-transformers
-  model: null           # set when backend is sentence-transformers
-  top_k: 8
-  chunk_lines: 40
-  chunk_overlap: 8
-  tok: 1024
+  backend: jaccard      # jaccard | bm25
+  top_k: 10
+  chunk_lines: 20
+  chunk_overlap: 10
+  query_lines: 20
+  tok: 512
 
 # Selective / budgeted policy (M4) -- the research contribution.
 policy:
@@ -52,23 +56,50 @@ policy:
   # Action space the policy chooses from.
   actions:
     hops: [1, 2, 3]
-    tok: [256, 512, 1024, 2048]
+    tok: [128, 256, 512, 1024, 2048]
+  # Designed on the dev split only, frozen before the test split was scored.
   heuristic:
-    # Retrieve when the cursor's ego-graph looks like it needs cross-file context.
-    min_cross_file_edges: 1
-    min_unresolved_refs: 1
+    min_cross_file_edges: 1   # gate: cross-file calls + used repo imports so far
+    max_hops: 2               # where: dependency side of the ego-graph
+    tok_call: 256             # how much, when the body already calls another file
+    tok_import: 128           # how much, when it only uses an imported repo symbol
 
 # Generator. MUST stay frozen across policy experiments -- changing it invalidates
 # the M5 table and requires re-running every row.
 generate:
-  provider: mock        # mock | anthropic | openai | gemini
-  model: null
-  temperature: 0.0
-  max_tokens: 256
+  provider: mock        # grounded-oracle mock; see contextopti/generate
+  compositional: true   # names guessable from prompt sub-tokens count as known
   frozen: true
 
 eval:
-  max_eval_n: 200
+  max_eval_n: 200       # per repository
+  # Development repositories, split by file into dev (policy design, gate fitting) and
+  # val (looked at once during development -- so not a clean test any more).
+  split_seed: 7
+  repos:
+    - {name: toy_shop, path: data/fixtures/toy_repo}
+    - {name: pyyaml, package: yaml}
+    - {name: pluggy, package: pluggy}
+    - {name: packaging, package: packaging}
+  # Held-out repositories: never seen while designing the policy. Headline numbers.
+  heldout_repos:
+    - {name: pip, package: pip}
+    - {name: pytest, package: _pytest}
+    - {name: networkx, package: networkx}
   # Budget sweep for the M5 Pareto frontier.
   sweep_tok: [128, 256, 512, 1024, 2048]
   metrics: [exact_match, edit_similarity, tokens, latency_ms]
+
+# Turning saved tokens into money (reports and presentation/ only).
+presentation:
+  # USD per million input tokens, Anthropic first-party list prices as of 2026-11-03
+  # (Haiku 5.5: prompts up to 100K tokens). Check current prices before presenting.
+  pricing_usd_per_mtok:
+    claude-opus-5-5: 4.00
+    claude-sonnet-5-5: 2.00
+    claude-haiku-5-5: 0.10
+  # An assumed team, not a measurement -- change it to match the audience.
+  scenario:
+    developers: 50
+    completions_per_dev_per_day: 400
+    workdays_per_month: 22

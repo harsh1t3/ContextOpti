@@ -16,15 +16,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# M2 semantic baseline. Kept optional so M1 never blocks on a model download.
-semantic = [
-    "scikit-learn>=1.3",
-    "numpy>=1.24",
-]
-# Heavier embedding backend, only if TF-IDF/BM25 proves insufficient.
-embeddings = [
-    "sentence-transformers>=2.2",
-]
+# M2-M5 need nothing beyond the standard library: BM25/Jaccard, the logistic gate and
+# the SVG charts are all stdlib.
 dev = [
     "pytest>=7.4",
 ]

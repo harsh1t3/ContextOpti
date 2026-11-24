@@ -1,8 +1,11 @@
-"""Metrics harness and the main comparison table (M5).
+"""Tasks, metrics, the experiment harness and the reports (M2-M5).
 
-Metrics: Exact Match, edit similarity, CodeBLEU where applicable, context tokens,
-retrieval rate, latency. Reporting is a Pareto frontier over a budget sweep rather
-than single operating points -- see ``docs/paper2_claim.md`` section 7.
+* ``tasks.py``        -- evaluation repositories and line-completion tasks
+* ``metrics.py``      -- EM, edit similarity, paired bootstrap
+* ``harness.py``      -- every system scored on one task set with one frozen generator
+* ``report.py``       -- main table, ablations, sweeps, verdicts, money
+* ``charts.py`` / ``presentation.py`` -- the ``presentation/`` kit
 
-Not implemented yet -- M5.
+Reporting is a Pareto frontier over a budget sweep rather than single operating points --
+see ``docs/paper2_claim.md`` section 7.
 """

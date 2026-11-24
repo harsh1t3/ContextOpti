@@ -1,0 +1,9 @@
+row,system,em,es,utility,retrieval_rate,context_tokens_per_request,ms_p50,ms_p95
+1,No retrieval,0.7317,0.9285,0.9285,0.000,0.0,0.000,0.000
+2,Semantic RAG (always on),0.7817,0.9431,0.9101,1.000,450.6,21.048,77.645
+3,Always-on structure,0.7533,0.9365,0.9038,1.000,446.9,1.235,3.430
+4,Selective over chunks (Repoformer-style),0.7333,0.9290,0.9287,0.012,5.2,21.048,77.645
+5,ContextOpti (heuristic policy),0.7400,0.9307,0.9252,0.380,74.3,7.660,19.244
+5b,"ContextOpti, learned gate (graph + chunk features)",0.7350,0.9292,0.9286,0.037,8.8,7.660,19.244
+6,Always-on hybrid (ablation),0.7833,0.9431,0.9069,1.000,494.8,23.320,78.454
+-,"Oracle: best structure action per task by utility, answer in hand",0.7917,0.9538,0.9478,0.112,81.8,0.000,0.260

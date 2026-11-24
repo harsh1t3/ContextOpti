@@ -148,7 +148,15 @@ python -m venv .venv
 # index any other Python repository
 .venv/Scripts/python services/ai/scripts/m1_build_graph.py --repo path/to/repo
 
-# tests (no network; the LLM provider is mocked)
+# M2-M4 — baselines and the policy, one CSV/JSONL row per task
+.venv/Scripts/python services/ai/scripts/m2_semantic_baseline.py
+.venv/Scripts/python services/ai/scripts/m3_always_on_structure.py
+.venv/Scripts/python services/ai/scripts/m4_selective_policy.py
+
+# M5 — main table, ablations, sweeps; writes docs/results.md and presentation/ (~5 min)
+.venv/Scripts/python services/ai/scripts/m5_pareto_and_table.py
+
+# tests (no network; the generator is a deterministic mock)
 .venv/Scripts/python -m pytest services/ai/tests -q
 ```
 
@@ -156,17 +164,21 @@ python -m venv .venv
 
 ```text
 docs/paper2_claim.md          locked research claim, RQs, baselines, non-claims
+docs/results.md               M5 results (generated)
+docs/method.md                method, paper mapping, design history, limitations
+presentation/                 charts, CSVs and talking points for slides (generated)
 services/ai/                  the research core (Python)
-  contextopti/index/            AST + code graph            (M1, implemented)
-  contextopti/state/            ego-graph state encoding    (M4)
-  contextopti/policy/           retrieve? hops? tok?        (M4, the contribution)
-  contextopti/retrieve/         structural + semantic       (M2/M3)
-  contextopti/rank/             hybrid weighting            (M5, ablation only)
-  contextopti/optimize/         token-budget assembly       (M3)
-  contextopti/generate/         LLM provider, frozen        (M2)
-  contextopti/eval/             metrics harness             (M5)
+  contextopti/index/            AST + code graph                     (M1)
+  contextopti/retrieve/         graph walk + lexical chunks          (M2, M3)
+  contextopti/optimize/         token counting + budget packing      (M3)
+  contextopti/state/            ego-graph + chunk features           (M4)
+  contextopti/policy/           retrieve? hops? tok?                 (M4, the contribution)
+  contextopti/train/            learned gate                         (M4)
+  contextopti/rank/             rank fusion                          (M5, ablation only)
+  contextopti/generate/         frozen mock generator                (M2-M5)
+  contextopti/eval/             tasks, harness, reports, charts      (M2-M5)
   scripts/                      m1…m5 milestone entry points
-  configs/default.yaml          budgets, action space, seed, paths
+  configs/default.yaml          budgets, action space, seed, repos, prices
   tests/                        pytest suite
 data/fixtures/toy_repo/       cross-file Python fixture (layered shop app)
 outputs/                      experiment artifacts (gitignored — regenerate them)
@@ -580,12 +592,37 @@ ends in a commit-ready state, prints how to run it, and writes metrics under `ou
 | **M2** | Semantic RAG baseline (README Phase 1) | `m2_semantic_baseline.py` | `outputs/m2_semantic.csv` |
 | **M3** | Always-on structure retrieval at fixed hops/budget | `m3_always_on_structure.py` | `outputs/m3_structure.csv` |
 | **M4** | **Selective / budgeted policy — the paper contribution** | `m4_selective_policy.py` | `outputs/m4_decisions.jsonl` |
-| **M5** | Main comparison table + quality/token Pareto sweep | `m5_pareto_and_table.py` | `outputs/m5_main_table.md` |
+| **M5** | Main comparison table + quality/token Pareto sweep | `m5_pareto_and_table.py` | `docs/results.md`, `presentation/` |
 
-M4 ships a heuristic policy first, with a hook for a learned policy trained against
-`quality - λ · cost`. The heuristic is the honest v1: if a heuristic over graph features already
-beats always-on retrieval, that is the result, and the learned policy is an improvement on a
-demonstrated effect rather than a search for one.
+All six milestones are implemented. M4 ships a heuristic policy, designed on a development
+split and frozen, plus a learned logistic gate fit on the same split. The heuristic is the
+honest v1: if a heuristic over graph features already beats always-on retrieval, that is the
+result, and the learned policy is an improvement on a demonstrated effect rather than a
+search for one.
+
+### Results so far
+
+Held-out test: 600 line-completion tasks from pip, pytest and networkx, none of which was
+looked at while the policy was designed. Quality comes from a frozen mock generator that
+measures whether the prompt supplies the names a line needs, not from a real model.
+
+| | Context tokens / request | Retrieves | Exact match |
+|---|---|---|---|
+| No retrieval | 0 | 0% | 73.2% |
+| Semantic RAG, always on | 451 | 100% | 78.2% |
+| Always-on structure | 447 | 100% | 75.3% |
+| **ContextOpti** | **74** | **38%** | **74.0%** |
+
+* **Cost:** ContextOpti sends 84% fewer context tokens than always-on semantic RAG.
+* **Quality:** it keeps only a small part of RAG's gain. On these large repositories, lexical
+  RAG also beats graph retrieval, the reverse of the small development repositories.
+* **RQ1** (match always-on quality at lower cost): not supported. **RQ2** (graph state makes a
+  better gate than chunk features): inconclusive. **RQ3** (per-request budget beats every fixed
+  budget): negative, since a fixed hops 1 / 256 tokens matches it.
+
+Full tables, intervals and the falsification checks: [`docs/results.md`](docs/results.md).
+How it was built and what was tried: [`docs/method.md`](docs/method.md). Slides material:
+[`presentation/`](presentation/).
 
 ### Scope decisions for M1–M5
 

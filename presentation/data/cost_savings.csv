@@ -1,0 +1,10 @@
+baseline,model,usd_per_mtok,baseline_tokens,contextopti_tokens,saved_tokens_per_request,saved_pct_context,saved_pct_prompt,saved_usd_per_1m_requests
+semantic,claude-opus-5-5,4.0,450.6,74.3,376.3,83.5,27.0,1505.07
+semantic,claude-sonnet-5-5,2.0,450.6,74.3,376.3,83.5,27.0,752.53
+semantic,claude-haiku-5-5,0.1,450.6,74.3,376.3,83.5,27.0,37.63
+structure,claude-opus-5-5,4.0,446.9,74.3,372.6,83.4,26.8,1490.36
+structure,claude-sonnet-5-5,2.0,446.9,74.3,372.6,83.4,26.8,745.18
+structure,claude-haiku-5-5,0.1,446.9,74.3,372.6,83.4,26.8,37.26
+hybrid,claude-opus-5-5,4.0,494.8,74.3,420.5,85.0,29.3,1682.14
+hybrid,claude-sonnet-5-5,2.0,494.8,74.3,420.5,85.0,29.3,841.07
+hybrid,claude-haiku-5-5,0.1,494.8,74.3,420.5,85.0,29.3,42.05

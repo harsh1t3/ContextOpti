@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="338" viewBox="0 0 960 338" role="img" aria-label="Context cost per 1M completion requests (USD)" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#0b0b0b">Context cost per 1M completion requests (USD)</text>
+<text x="24" y="56" font-size="13" fill="#52514e">Retrieved-context input tokens only, at list prices. Semantic RAG vs. ContextOpti.</text>
+<rect x="300" y="70" width="12" height="12" rx="2" fill="#2a78d6"/>
+<text x="318" y="81" font-size="13" fill="#52514e">Semantic RAG (always on)</text>
+<rect x="522" y="70" width="12" height="12" rx="2" fill="#eb6834"/>
+<text x="540" y="81" font-size="13" fill="#52514e">ContextOpti</text>
+<line x1="300.0" y1="106" x2="300.0" y2="304" stroke="#e6e5e0" stroke-width="1"/>
+<text x="300.0" y="322" font-size="12" fill="#52514e" text-anchor="middle">$0</text>
+<line x1="435.0" y1="106" x2="435.0" y2="304" stroke="#e6e5e0" stroke-width="1"/>
+<text x="435.0" y="322" font-size="12" fill="#52514e" text-anchor="middle">$500</text>
+<line x1="570.0" y1="106" x2="570.0" y2="304" stroke="#e6e5e0" stroke-width="1"/>
+<text x="570.0" y="322" font-size="12" fill="#52514e" text-anchor="middle">$1,000</text>
+<line x1="705.0" y1="106" x2="705.0" y2="304" stroke="#e6e5e0" stroke-width="1"/>
+<text x="705.0" y="322" font-size="12" fill="#52514e" text-anchor="middle">$1,500</text>
+<line x1="840.0" y1="106" x2="840.0" y2="304" stroke="#e6e5e0" stroke-width="1"/>
+<text x="840.0" y="322" font-size="12" fill="#52514e" text-anchor="middle">$2,000</text>
+<text x="288" y="138.0" font-size="13" font-weight="400" fill="#0b0b0b" text-anchor="end">claude-opus-5-5</text>
+<path d="M300.0,112.0 H782.6 Q786.6,112.0 786.6,116.0 V128.0 Q786.6,132.0 782.6,132.0 H300.0 Z" fill="#2a78d6"><title>claude-opus-5-5 - Semantic RAG (always on): $1,802.29</title></path>
+<text x="792.6" y="126.0" font-size="12" fill="#0b0b0b">$1,802.29</text>
+<path d="M300.0,136.0 H376.2 Q380.2,136.0 380.2,140.0 V152.0 Q380.2,156.0 376.2,156.0 H300.0 Z" fill="#eb6834"><title>claude-opus-5-5 - ContextOpti: $297.22</title></path>
+<text x="386.2" y="150.0" font-size="12" fill="#0b0b0b">$297.22</text>
+<text x="288" y="200.0" font-size="13" font-weight="400" fill="#0b0b0b" text-anchor="end">claude-sonnet-5-5</text>
+<path d="M300.0,174.0 H539.3 Q543.3,174.0 543.3,178.0 V190.0 Q543.3,194.0 539.3,194.0 H300.0 Z" fill="#2a78d6"><title>claude-sonnet-5-5 - Semantic RAG (always on): $901.14</title></path>
+<text x="549.3" y="188.0" font-size="12" fill="#0b0b0b">$901.14</text>
+<path d="M300.0,198.0 H336.1 Q340.1,198.0 340.1,202.0 V214.0 Q340.1,218.0 336.1,218.0 H300.0 Z" fill="#eb6834"><title>claude-sonnet-5-5 - ContextOpti: $148.61</title></path>
+<text x="346.1" y="212.0" font-size="12" fill="#0b0b0b">$148.61</text>
+<text x="288" y="262.0" font-size="13" font-weight="400" fill="#0b0b0b" text-anchor="end">claude-haiku-5-5</text>
+<path d="M300.0,236.0 H308.2 Q312.2,236.0 312.2,240.0 V252.0 Q312.2,256.0 308.2,256.0 H300.0 Z" fill="#2a78d6"><title>claude-haiku-5-5 - Semantic RAG (always on): $45.06</title></path>
+<text x="318.2" y="250.0" font-size="12" fill="#0b0b0b">$45.06</text>
+<path d="M300.0,260.0 H300.0 Q302.0,260.0 302.0,262.0 V278.0 Q302.0,280.0 300.0,280.0 H300.0 Z" fill="#eb6834"><title>claude-haiku-5-5 - ContextOpti: $7.43</title></path>
+<text x="308.0" y="274.0" font-size="12" fill="#0b0b0b">$7.43</text>
+<line x1="300" y1="106" x2="300" y2="304" stroke="#52514e" stroke-width="1"/>
+</svg>
